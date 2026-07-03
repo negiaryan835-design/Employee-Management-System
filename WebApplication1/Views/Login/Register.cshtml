@@ -1,0 +1,84 @@
+﻿@{
+    ViewData["Title"] = "Register";
+}
+
+<div class="container mt-5">
+
+    <div class="row justify-content-center">
+
+        <div class="col-md-5">
+
+            <div class="card shadow-lg">
+
+                <div class="card-header bg-success text-white text-center">
+
+                    <h3>Create Account</h3>
+
+                </div>
+
+                <div class="card-body">
+
+                    <form method="post"
+                          action="/Login/Register">
+
+                        <div class="mb-3">
+
+                            <label class="form-label">
+                                Username
+                            </label>
+
+                            <input type="text"
+                                   name="Username"
+                                   class="form-control"
+                                   placeholder="Enter Username" />
+
+                        </div>
+
+                        <div class="mb-3">
+
+                            <label class="form-label">
+                                Password
+                            </label>
+
+                            <input type="password"
+                                   name="Password"
+                                   class="form-control"
+                                   placeholder="Enter Password" />
+
+                        </div>
+
+                        <button type="submit"
+                                class="btn btn-success w-100">
+
+                            Register
+
+                        </button>
+
+                    </form>
+
+                    <div class="text-danger mt-3">
+
+                        @ViewBag.Message
+
+                    </div>
+
+                    <hr />
+
+                    <div class="text-center">
+
+                        <a href="/Login/Login">
+                            Already have an account?
+                            Login
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>

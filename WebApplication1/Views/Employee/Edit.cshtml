@@ -1,0 +1,111 @@
+﻿@model EmployeeManagement.Models.Employee
+
+<h1>Edit Employee</h1>
+
+<form method="post" action="/Employee/Edit">
+
+    <input type="hidden" asp-for="EmployeeId" />
+
+    <div class="mb-3">
+
+        <label>Employee Name</label>
+
+        <input asp-for="EmployeeName"
+               class="form-control" />
+
+    </div>
+
+    <div class="mb-3">
+
+        <label>Email</label>
+
+        <input asp-for="Email"
+               class="form-control" />
+
+    </div>
+
+    <div class="mb-3">
+
+        <label>Department</label>
+
+        <select asp-for="Department"
+                class="form-control">
+
+            @foreach (var dept in ViewBag.Departments)
+            {
+                <option value="@dept.DepartmentName">
+                    @dept.DepartmentName
+                </option>
+            }
+
+        </select>
+
+    </div>
+
+    <div class="mb-3">
+
+        <label>Gender</label>
+
+        <br />
+
+        <input type="radio"
+               asp-for="Gender"
+               value="Male" />
+
+        Male
+
+        <input type="radio"
+               asp-for="Gender"
+               value="Female" />
+
+        Female
+
+    </div>
+
+    <div class="mb-3">
+
+        <input type="checkbox"
+               asp-for="IsPermanent" />
+
+        <label>
+            Permanent Employee
+        </label>
+
+    </div>
+
+    <div class="mb-3">
+
+        <label>Joining Date</label>
+
+        <input type="date"
+               asp-for="JoiningDate"
+               class="form-control" />
+
+    </div>
+
+    <div class="mb-3">
+
+        <label>Address</label>
+
+        <textarea asp-for="Address"
+                  class="form-control"
+                  rows="3">
+        </textarea>
+
+    </div>
+
+    <div class="mb-3">
+
+        <label>Salary</label>
+
+        <input asp-for="Salary"
+               class="form-control" />
+
+    </div>
+
+    <button type="submit"
+            class="btn btn-primary">
+        Update Employee
+    </button>
+
+</form>

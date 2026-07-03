@@ -1,0 +1,90 @@
+﻿@model List<EmployeeManagement.Models.Employee>
+
+<div class="container mt-4">
+
+    <h1 class="text-center mb-4">
+        Employee Management System
+    </h1>
+    <h4>Total Employees: @ViewBag.TotalEmployees</h4>
+
+    <a href="/Employee/Index" class="btn btn-primary mb-3">
+        Add Employee
+    </a>
+    <a href="/Employee/SortSalary"
+       class="btn btn-secondary mb-3">
+        Sort By Salary
+    </a>
+    <form method="get" action="/Employee/Search">
+
+        <input type="text"
+               name="searchText"
+               placeholder="Search Employee"
+               class="form-control mb-3" />
+
+        <button class="btn btn-primary">
+            Search
+        </button>
+
+    </form>
+
+    <table class="table table-bordered table-striped">
+
+        <thead>
+
+            <tr>
+                <th>Employee Id</th>
+                <th>Employee Name</th>
+                <th>Email</th>
+                <th>Department</th>
+                <th>Gender</th>
+                <th>Permanent</th>
+                <th>Joining Date</th>
+                <th>Address</th>
+                <th>Salary</th>
+                <th>Edit</th>
+                <th>Delete</th>
+            </tr>
+        </thead>
+
+        <tbody>
+
+            @foreach (var emp in Model)
+            {
+                <tr>
+
+                    <td>@emp.EmployeeId</td>
+                    <td>@emp.EmployeeName</td>
+                    <td>@emp.Email</td>
+                    <td>@emp.Department</td>
+                    <td>@emp.Gender</td>
+                    <td>
+                        @(emp.IsPermanent ? "Yes" : "No")
+                    </td>
+                    <td>@emp.JoiningDate.ToShortDateString()</td>
+                    <td>@emp.Address</td>
+                    <td>@emp.Salary</td>
+
+                    <td>
+                        <a href="/Employee/Edit/@emp.EmployeeId"
+                           class="btn btn-warning">
+                            Edit
+                        </a>
+                    </td>
+
+                    <td>
+                        <a href="/Employee/Delete/@emp.EmployeeId"
+                           class="btn btn-danger"
+                           onclick="return confirm('Are you sure?')">
+                            Delete
+                        </a>
+                    </td>
+
+                </tr>
+                
+            }
+
+        </tbody>
+
+    </table>
+
+</div>

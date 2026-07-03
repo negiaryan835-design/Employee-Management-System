@@ -1,0 +1,137 @@
+﻿@using System.Text.Json
+
+@{
+    ViewData["Title"] = "Reports";
+
+    var departmentData =
+    ((IEnumerable<dynamic>)ViewBag.DepartmentData).ToList();
+
+    var labels =
+        departmentData.Select(x => (string)x.Department).ToList();
+
+    var counts =
+        departmentData.Select(x => (int)x.Count).ToList();
+}
+
+<h2 class="mb-4">Employee Reports</h2>
+
+<div class="card shadow border-0">
+
+    <div class="card-header">
+
+        Employees by Department
+
+    </div>
+
+    <div class="mb-4">
+
+        <h2>
+            Reports Dashboard 📊
+        </h2>
+
+        <p class="text-muted">
+            Employee Analytics and Department Statistics
+        </p>
+
+    </div>
+
+    <div class="card shadow-lg border-0">
+
+        <div class="card-header bg-primary text-white">
+
+            <h5 class="mb-0">
+                Employees by Department
+            </h5>
+
+        </div>
+
+        <div class="card-body">
+
+            <div style="height:400px">
+
+                <canvas id="deptChart"></canvas>
+
+            </div>
+
+        </div>
+
+    </div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+
+    var labels =
+    @Html.Raw(JsonSerializer.Serialize(labels));
+
+    var counts =
+    @Html.Raw(JsonSerializer.Serialize(counts));
+
+    new Chart(
+        document.getElementById("deptChart"),
+        {
+            type: 'bar',
+
+            data: {
+
+                labels: labels,
+
+                        datasets: [{
+
+            label: 'Employees',
+
+            data: counts,
+
+            backgroundColor: [
+
+                '#2563eb',
+                '#10b981',
+                '#f59e0b',
+                '#ef4444',
+                '#8b5cf6'
+
+            ],
+
+            borderRadius: 12,
+
+            borderWidth: 0
+
+        }]
+            },
+
+                    options: {
+
+            responsive: true,
+
+            maintainAspectRatio: false,
+
+            plugins: {
+
+                legend: {
+
+                    display: false
+
+                }
+            },
+
+            scales: {
+
+                y: {
+
+                    beginAtZero: true,
+
+                    ticks: {
+
+                        stepSize: 1
+
+                    }
+                }
+            }
+        }
+        });
+
+</script>@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@{
+}
